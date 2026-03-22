@@ -1,0 +1,57 @@
+This is a step by step guide to configure a Windows PC for taking Arabic input and streaming it in English online
+
+✅ STEP 1 — Install Node.js
+Go to: https://nodejs.org/en/download
+  Download LTS version
+  Install with default settings
+
+✅ STEP 2 — Install Virtual Audio Cable
+Install: VB Audio Virtual Cable
+  Download: https://download.vb-audio.com/Download_CABLE/VBCABLE_Driver_Pack45.zip
+  Extract VBCABLE_Driver_Pack45.zip and run VBCABLE_Setup_x64.exe or VBCABLE_Setup.exe depending on your system
+
+✅ STEP 3 — Create Azure Speech resource
+Go to: https://portal.azure.com
+👉 Create: Speech Service
+  Open: Keys and Endpoint
+  Copy: KEY and REGION
+
+👉 Tip: Create a free Azure account
+
+✅ STEP 4 — Create the translation script
+1. Create a folder:
+C:\translation
+2. Open Command Prompt there and run:
+  npm init -y
+  npm install microsoft-cognitiveservices-speech-sdk
+3. Create file:
+translate.js
+
+👉 Copy the file from this repo
+👉 Update the file by replacing: YOUR_KEY and YOUR_REGION
+
+✅ STEP 5 — Route audio correctly (IMPORTANT)
+Open Windows Sound Settings
+Set: Playback device: CABLE Input
+
+✅ STEP 6 — Start translation
+Run: node translate.js
+
+Now:🎤 Speak Arabic
+🔊 English is generated → goes into virtual cable
+
+✅ STEP 7 — Start streaming
+Open browser:
+👉 Broadcaster link: https://vdo.ninja/?push=sahabah-khutba
+
+When prompted: Select microphone: CABLE Output
+👉 This sends translated audio to the internet
+
+✅ STEP 8 — Listener access
+Your listener link: https://vdo.ninja/?view=sahabah-khutba
+
+✅ STEP 9 — Create QR code
+Put this link into a QR generator: https://vdo.ninja/?view=translation-room
+Print: Scan for Live English Translation
+
+🎯 DONE — Fully Automatic System
